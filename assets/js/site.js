@@ -22,6 +22,7 @@ if (typeof Glide !== "undefined") {
     const next = carousel.querySelector('[data-glide-dir=">"]');
     const slideCount = carousel.querySelectorAll(".glide__slide").length;
     const isReviewCarousel = carousel.classList.contains("review-carousel");
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     if (!previous || !next || slideCount === 0) {
       return;
@@ -32,7 +33,10 @@ if (typeof Glide !== "undefined") {
       perView: isReviewCarousel ? 3 : 1,
       gap: 16,
       bound: true,
-      animationDuration: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 400,
+      autoplay: !isReviewCarousel && !prefersReducedMotion ? 5000 : false,
+      rewind: !isReviewCarousel,
+      peek: isReviewCarousel ? 0 : { before: 64, after: 64 },
+      animationDuration: prefersReducedMotion ? 0 : 400,
       breakpoints: isReviewCarousel ? {
         800: { perView: 2 },
         540: { perView: 1 }
@@ -40,6 +44,12 @@ if (typeof Glide !== "undefined") {
     });
 
     const updateControls = () => {
+      if (!isReviewCarousel) {
+        previous.disabled = false;
+        next.disabled = false;
+        return;
+      }
+
       const maxIndex = Math.max(slideCount - glide.settings.perView, 0);
       previous.disabled = glide.index <= 0;
       next.disabled = glide.index >= maxIndex;
