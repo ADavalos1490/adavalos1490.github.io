@@ -711,6 +711,7 @@ p {
 
 .wall-carousel[data-enhanced="true"] .carousel-controls {
   display: flex;
+  position: static;
   justify-content: space-between;
   margin-top: 0.75rem;
 }
@@ -735,6 +736,7 @@ p {
 
 .wall-carousel[data-enhanced="true"] .carousel-pagination {
   display: flex;
+  position: static;
   justify-content: center;
   gap: 0.5rem;
   margin-top: 0.75rem;
