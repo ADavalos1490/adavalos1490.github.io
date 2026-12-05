@@ -16,38 +16,37 @@ if (bookingForm) {
   });
 }
 
-document.querySelectorAll("[data-review-carousel]").forEach((carousel) => {
-  const track = carousel.querySelector("[data-review-track]");
-  const previous = carousel.querySelector("[data-carousel-prev]");
-  const next = carousel.querySelector("[data-carousel-next]");
-  const firstCard = track?.querySelector(".review-card");
+if (typeof Glide !== "undefined") {
+  document.querySelectorAll(".review-carousel").forEach((carousel) => {
+    const previous = carousel.querySelector('[data-glide-dir="<"]');
+    const next = carousel.querySelector('[data-glide-dir=">"]');
+    const slideCount = carousel.querySelectorAll(".glide__slide").length;
 
-  if (!track || !previous || !next || !firstCard) {
-    return;
-  }
+    if (!previous || !next || slideCount === 0) {
+      return;
+    }
 
-  const updateControls = () => {
-    const maxScroll = track.scrollWidth - track.clientWidth;
-    previous.disabled = track.scrollLeft <= 1;
-    next.disabled = track.scrollLeft >= maxScroll - 1;
-  };
-
-  const scrollByCard = (direction) => {
-    const gap = Number.parseFloat(getComputedStyle(track).columnGap) || 0;
-    const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-      ? "auto"
-      : "smooth";
-
-    track.scrollBy({
-      left: direction * (firstCard.getBoundingClientRect().width + gap),
-      behavior
+    const glide = new Glide(`#${carousel.id}`, {
+      type: "slider",
+      perView: 3,
+      gap: 16,
+      bound: true,
+      animationDuration: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 400,
+      breakpoints: {
+        800: { perView: 2 },
+        540: { perView: 1 }
+      }
     });
-  };
 
-  previous.addEventListener("click", () => scrollByCard(-1));
-  next.addEventListener("click", () => scrollByCard(1));
-  track.addEventListener("scroll", updateControls, { passive: true });
-  window.addEventListener("resize", updateControls);
-  carousel.dataset.enhanced = "true";
-  updateControls();
-});
+    const updateControls = () => {
+      const maxIndex = Math.max(slideCount - glide.settings.perView, 0);
+      previous.disabled = glide.index <= 0;
+      next.disabled = glide.index >= maxIndex;
+    };
+
+    glide.on(["mount.after", "run.after", "resize"], updateControls);
+    glide.mount();
+    carousel.dataset.enhanced = "true";
+    updateControls();
+  });
+}

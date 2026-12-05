@@ -1,6 +1,6 @@
 # Floral Walls of Florida
 
-Static, dependency-free website migrated from the original Floral Walls of Florida site. It is built for GitHub Pages and uses locally stored copies of the original site photography.
+Static website migrated from the original Floral Walls of Florida site. It is built for GitHub Pages and uses locally stored copies of the original site photography. The Testimonials carousel uses Glide.js 3.7.1 via jsDelivr.
 
 ## Preview locally
 
