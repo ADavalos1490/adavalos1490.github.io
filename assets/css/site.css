@@ -560,6 +560,101 @@ p {
   min-height: 35vh;
 }
 
+.testimonials-section {
+  width: min(1120px, calc(100% - 3rem));
+}
+
+.testimonials-heading {
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.testimonials-heading h2 {
+  margin-bottom: 0;
+}
+
+.review-track {
+  display: grid;
+  grid-auto-columns: minmax(0, calc((100% - 2.4rem) / 3));
+  grid-auto-flow: column;
+  gap: 1.2rem;
+  overflow-x: auto;
+  padding: 0.25rem 0.1rem 1rem;
+  scroll-snap-type: x mandatory;
+  scrollbar-color: var(--rose) var(--rose-pale);
+}
+
+.review-card {
+  display: flex;
+  min-height: 330px;
+  flex-direction: column;
+  padding: 1.6rem;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  scroll-snap-align: start;
+}
+
+.review-card blockquote {
+  flex: 1;
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.review-card blockquote p {
+  margin: 0;
+}
+
+.review-author {
+  margin: 1.5rem 0 0.1rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.review-source {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.carousel-controls {
+  display: none;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.review-carousel[data-enhanced="true"] .carousel-controls {
+  display: flex;
+}
+
+.carousel-controls button {
+  min-height: 2.75rem;
+  padding: 0.6rem 1rem;
+  border: 1px solid var(--rose);
+  border-radius: 2px;
+  background: var(--paper);
+  color: var(--rose-dark);
+  font: inherit;
+  cursor: pointer;
+}
+
+.carousel-controls button:hover:not(:disabled) {
+  background: var(--rose-pale);
+}
+
+.carousel-controls button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.reviews-link {
+  margin: 1.5rem 0 0;
+  text-align: center;
+}
+
 .site-footer {
   padding: 3rem 1.5rem 1.3rem;
   background: #273b35;
@@ -643,6 +738,10 @@ p {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .review-track {
+    grid-auto-columns: minmax(0, calc((100% - 1.2rem) / 2));
+  }
+
   .split-section,
   .contact-layout,
   .wall-detail {
@@ -696,6 +795,18 @@ p {
   .contact-form,
   .footer-inner {
     grid-template-columns: 1fr;
+  }
+
+  .testimonials-section {
+    width: calc(100% - 2rem);
+  }
+
+  .review-track {
+    grid-auto-columns: 100%;
+  }
+
+  .review-card {
+    min-height: 300px;
   }
 
   .form-field-full {
