@@ -32,8 +32,6 @@ if (typeof Glide !== "undefined") {
       perView: isReviewCarousel ? 3 : 1,
       gap: 16,
       bound: true,
-      autoplay: isReviewCarousel ? false : 5000,
-      peek: isReviewCarousel ? 0 : { before: 32, after: 32 },
       animationDuration: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 400,
       breakpoints: isReviewCarousel ? {
         800: { perView: 2 },

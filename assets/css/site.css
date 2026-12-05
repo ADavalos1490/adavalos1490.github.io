@@ -550,10 +550,6 @@ p {
   min-width: 0;
 }
 
-.wall-carousel[data-enhanced="true"] {
-  position: relative;
-}
-
 .wall-gallery .glide__track {
   overflow: hidden;
 }
@@ -710,62 +706,7 @@ p {
 }
 
 .wall-carousel[data-enhanced="true"] .carousel-controls {
-  position: absolute;
-  inset: 50% 0 auto;
   display: flex;
-  justify-content: space-between;
-  margin: 0;
-  transform: translateY(-50%);
-  pointer-events: none;
-}
-
-.wall-carousel[data-enhanced="true"] .carousel-controls button {
-  display: grid;
-  width: 2.75rem;
-  min-height: 2.75rem;
-  padding: 0;
-  place-items: center;
-  border: 0;
-  border-radius: 50%;
-  background: rgba(255, 254, 250, 0.9);
-  color: var(--ink);
-  font-size: 1.5rem;
-  line-height: 1;
-  pointer-events: auto;
-}
-
-.wall-carousel[data-enhanced="true"] .carousel-controls button:hover:not(:disabled) {
-  background: var(--paper);
-}
-
-.wall-carousel[data-enhanced="true"] .carousel-pagination {
-  position: absolute;
-  right: 0;
-  bottom: 1rem;
-  left: 0;
-  display: flex;
-  justify-content: center;
-  gap: 0.5rem;
-}
-
-.wall-carousel[data-enhanced="true"] .carousel-pagination button {
-  width: 0.75rem;
-  min-height: 0.75rem;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: rgba(255, 254, 250, 0.65);
-  cursor: pointer;
-}
-
-.wall-carousel[data-enhanced="true"] .carousel-pagination .glide__bullet--active {
-  background: var(--paper);
-}
-
-.wall-carousel[data-enhanced="true"] .carousel-controls button:focus-visible,
-.wall-carousel[data-enhanced="true"] .carousel-pagination button:focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: 3px;
 }
 
 .carousel-controls button {
