@@ -17,10 +17,11 @@ if (bookingForm) {
 }
 
 if (typeof Glide !== "undefined") {
-  document.querySelectorAll(".review-carousel").forEach((carousel) => {
+  document.querySelectorAll(".review-carousel, .wall-carousel").forEach((carousel) => {
     const previous = carousel.querySelector('[data-glide-dir="<"]');
     const next = carousel.querySelector('[data-glide-dir=">"]');
     const slideCount = carousel.querySelectorAll(".glide__slide").length;
+    const isReviewCarousel = carousel.classList.contains("review-carousel");
 
     if (!previous || !next || slideCount === 0) {
       return;
@@ -28,14 +29,14 @@ if (typeof Glide !== "undefined") {
 
     const glide = new Glide(`#${carousel.id}`, {
       type: "slider",
-      perView: 3,
+      perView: isReviewCarousel ? 3 : 1,
       gap: 16,
       bound: true,
       animationDuration: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 400,
-      breakpoints: {
+      breakpoints: isReviewCarousel ? {
         800: { perView: 2 },
         540: { perView: 1 }
-      }
+      } : {}
     });
 
     const updateControls = () => {

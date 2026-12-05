@@ -546,10 +546,34 @@ p {
   padding: 4.5rem 0;
 }
 
-.wall-detail > img {
+.wall-gallery {
+  min-width: 0;
+}
+
+.wall-gallery .glide__track {
+  overflow: hidden;
+}
+
+.wall-gallery .glide__slide img {
   width: 100%;
   aspect-ratio: 1 / 1;
   object-fit: cover;
+}
+
+.wall-carousel:not([data-enhanced="true"]) .glide__track {
+  overflow: visible;
+}
+
+.wall-carousel:not([data-enhanced="true"]) .glide__slides {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin: 0;
+  transform: none !important;
+}
+
+.wall-carousel:not([data-enhanced="true"]) .glide__slide {
+  width: auto !important;
 }
 
 .wall-detail-copy p {
@@ -678,6 +702,10 @@ p {
 }
 
 .review-carousel[data-enhanced="true"] .carousel-controls {
+  display: flex;
+}
+
+.wall-carousel[data-enhanced="true"] .carousel-controls {
   display: flex;
 }
 

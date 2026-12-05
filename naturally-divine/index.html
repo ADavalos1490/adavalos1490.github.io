@@ -6,6 +6,7 @@
     <meta name="description" content="Meet Naturally Divine, a white and green 8-by-8-foot flower wall available to rent from Floral Walls of Florida.">
     <title>3D Naturally Divine | Floral Walls of Florida</title>
     <link rel="icon" href="/assets/images/favicon.jpg">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@glidejs/glide@3.7.1/dist/css/glide.core.min.css">
     <link rel="stylesheet" href="/assets/css/site.css">
   </head>
   <body>
@@ -16,7 +17,20 @@
     </header>
     <main id="main">
       <section class="wall-detail">
-        <img src="/assets/images/naturally-divine.jpg" alt="Naturally Divine flower wall with white flowers and green foliage">
+        <div id="naturally-divine-carousel" class="wall-gallery wall-carousel glide" role="region" aria-label="Naturally Divine flower wall photos">
+          <div class="glide__track" data-glide-el="track" tabindex="0">
+            <div class="glide__slides">
+              <div class="glide__slide"><img src="/assets/images/naturally-divine.jpg" alt="Naturally Divine flower wall with white flowers and green foliage"></div>
+              <div class="glide__slide"><img src="/assets/images/naturally-divine-gallery-1.jpg" alt="Close-up of white flowers and green foliage on Naturally Divine" loading="lazy"></div>
+              <div class="glide__slide"><img src="/assets/images/naturally-divine-gallery-2.jpg" alt="White blooms and soft greenery on Naturally Divine" loading="lazy"></div>
+              <div class="glide__slide"><img src="/assets/images/naturally-divine-gallery-3.jpg" alt="Detail of Naturally Divine white flowers and greenery" loading="lazy"></div>
+            </div>
+          </div>
+          <div class="carousel-controls glide__arrows" data-glide-el="controls">
+            <button type="button" data-glide-dir="<" aria-label="Show previous Naturally Divine photo">&larr; Previous</button>
+            <button type="button" data-glide-dir=">" aria-label="Show next Naturally Divine photo">Next &rarr;</button>
+          </div>
+        </div>
         <div class="wall-detail-copy">
           <p class="eyebrow">Our flower wall collection</p>
           <h1>3D Naturally Divine</h1>
@@ -30,5 +44,7 @@
       <div class="footer-inner"><div><h2>Floral Walls of Florida</h2><p>South Florida flower wall rentals, from Boca Raton to Miami.</p></div><div class="footer-links"><a href="/wall-collection/">Wall Collection</a><a href="/faq/">Frequently Asked Questions</a><a href="/contact/">Contact Us</a></div><div class="footer-links"><a href="mailto:floralwallsofflorida@gmail.com">floralwallsofflorida@gmail.com</a><a href="/privacy-policy/">Privacy Policy</a><a href="/terms-and-conditions/">Terms and Conditions</a></div></div>
       <p class="copyright">Copyright © 2026 Floral Walls of Florida - All Rights Reserved.</p>
     </footer>
+    <script src="https://cdn.jsdelivr.net/npm/@glidejs/glide@3.7.1/dist/glide.min.js" defer></script>
+    <script src="/assets/js/site.js" defer></script>
   </body>
 </html>
