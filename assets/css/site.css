@@ -577,10 +577,23 @@ p {
   margin-top: 2rem;
 }
 
+.contact-photos figure {
+  margin: 0;
+}
+
 .contact-photos img {
   width: 100%;
   aspect-ratio: 1;
   object-fit: cover;
+}
+
+.contact-photos figcaption {
+  margin-top: 0.5rem;
+  color: var(--text);
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  line-height: 1.25;
+  text-align: center;
 }
 
 .faq-list {
